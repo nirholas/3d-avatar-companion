@@ -1,6 +1,11 @@
-# @three-ws/walk
+# 3D Avatar Companion — a walking, talking 3D avatar for your website
 
-`@three-ws/walk` is a JavaScript library for website owners that puts an animated 3D avatar on your pages: a corner companion that greets visitors, plus a full-page playground the visitor can walk or platform around in, with a built-in avatar picker. It is built on [Three.js](https://threejs.org) and runs in the browser.
+<!-- three.ws:badges -->
+[![GitHub stars](https://img.shields.io/github/stars/nirholas/3d-avatar-companion?style=flat&logo=github)](https://github.com/nirholas/3d-avatar-companion/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/3d-avatar-companion?style=flat)](https://github.com/nirholas/3d-avatar-companion/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/3d-avatar-companion/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/3d-avatar-companion/blob/HEAD/AGENTS.md)
+<!-- /three.ws:badges -->
+
+
+> A diverse, animated 3D avatar that **walks and talks over your web pages** — a corner web mascot plus a full‑page stroll/platformer playground, with a built‑in avatar picker. Powered by [Three.js](https://threejs.org). On npm as [`@three-ws/walk`](https://www.npmjs.com/package/@three-ws/walk).
 
 Drop a character onto any site. It idles in the corner, turns to follow the
 cursor, waves when the visitor navigates, and greets each page. Click it and it
@@ -8,6 +13,8 @@ cursor, waves when the visitor navigates, and greets each page. Click it and it
 or an on‑screen d‑pad — strolling across the page from a gentle aerial view, or
 platforming across your real DOM with gravity and jumps. Walk onto a link and
 it opens like a doorway into the next page.
+
+https://github.com/user-attachments/assets/5b3c0b79-726a-48f7-964d-d62ba2a111e8
 
 Every visitor can **choose who walks with them** from a built‑in roster of
 avatars — a robot mascot, humanoids, photoreal people, a fox, dancers,
@@ -85,27 +92,6 @@ Each roster entry declares a rig strategy so it always moves:
 The same unified loader powers both the corner companion and the playground, so
 adding an avatar makes it work everywhere at once.
 
-### Emotes
-
-In the playground, big round buttons pinned to the right edge make the
-character **perform on command**: dance, punch (a muay thai combo), backflip,
-and wave, with the number keys `1`-`4` as shortcuts. Only emotes the current rig
-can actually play get a button: shared rigs resolve them against the animation
-manifest (`DEFAULT_EMOTES`, overridable per entry with `emotes`), embedded rigs
-match their baked clip names (`Dance`, `Punch`, `Wave`, …). Looping clips
-perform one capped pass, then the character settles back into whatever it was
-doing. The rail rebuilds automatically when the visitor swaps avatars.
-
-```js
-// Give a custom shared-rig avatar its own dance:
-{ id: 'mascot', rig: 'shared', asset: '/brand/mascot.glb', source: 'static',
-  emotes: { dance: 'av-dance-shuffle' } }
-
-// Or drive emotes programmatically from a loaded controller:
-controller.emotes(); // e.g. ['dance', 'punch', 'wave']
-controller.playEmote('dance'); // true if it played, false if unsupported
-```
-
 ### Custom roster
 
 ```js
@@ -146,7 +132,6 @@ User‑generated avatars served by a GLB proxy (`/api/avatars/<id>/glb`) work vi
 | `manifestUrl`     | `'/animations/manifest.json'`| shared animation manifest                                |
 | `excludedRoutes`  | full‑screen 3D routes        | path prefixes where the companion never mounts           |
 | `enablePicker`    | `true`                       | show the avatar picker button                            |
-| `lookAt`          | `true`                       | companion's chest/neck/head follow the visitor's cursor  |
 | `greeting`        | built‑in                     | `(path) => string \| null` to customise the page greeting |
 | `docsUrl`         | `null`                       | optional "make your own" link in the picker footer       |
 | `storagePrefix`   | `'walk'`                     | localStorage/sessionStorage key prefix                   |
@@ -160,71 +145,9 @@ control.disable(): void
 control.toggle(): void
 control.setAvatar(idOrEntry): void   // persist + hot-swap the live avatar
 control.openPicker(): void
-control.announce(message, opts?): Promise<boolean>  // deliver a line in person
 control.bootstrap(): void            // app-style auto-mount + ?walk= deep links
 control.instance                     // the live companion (or null)
-control.config                       // the resolved options, storage keys included
 ```
-
-### `control.announce(message, options?)`
-
-Deliver a message in person. The companion turns to the visitor, plays a
-gesture, and shows the line in its speech bubble. If it is not on screen (the
-visitor never turned it on, or closed it) it is summoned silently for this one
-message and walks off again afterwards, without flipping the persisted enabled
-flag: "off" stays off once the message is delivered.
-
-```js
-const walk = createWalkCompanion();
-
-const delivered = await walk.announce('Your model finished rendering', {
-  tone: 'alert',
-  emote: 'dance',
-  actions: [
-    { label: 'Open', href: '/creations', title: 'Open your finished model' },
-    { label: 'Turn off', onClick: () => muteAnnouncements() },
-  ],
-});
-if (!delivered) showYourOwnToast(); // no WebGL, an iframe, or an excluded route
-```
-
-| option    | default    | description                                                        |
-| --------- | ---------- | ------------------------------------------------------------------ |
-| `hold`    | `7000`     | ms the bubble stays up                                             |
-| `tone`    | `'alert'`  | `'alert'` tints the bubble; `'neutral'` is the ambient style       |
-| `emote`   | `'wave'`   | gesture on arrival, falling back to a wave on rigs without it      |
-| `actions` | none       | up to two links/buttons under the line (`label`, `href`/`onClick`) |
-| `avatar`  | none       | deliver as somebody else: a roster id or a `makeGuestAvatarEntry()` entry |
-
-#### Delivering as somebody else
-
-A message from a person lands differently when that person delivers it. Pass
-`avatar` and the companion swaps into that body for the length of the message,
-then swaps back:
-
-```js
-import { createWalkCompanion, makeGuestAvatarEntry } from '@three-ws/walk';
-
-const walk = createWalkCompanion();
-
-await walk.announce('Sarah says she is downstairs and cannot find your door', {
-  avatar: makeGuestAvatarEntry('https://three.ws/api/avatars/<id>/glb', { name: 'Sarah' }),
-});
-// Sarah walks on, says it, and the visitor's own companion is back afterwards.
-```
-
-The swap is never persisted: the visitor's chosen avatar is still theirs when
-the delivery is over. A guest GLB that fails to load leaves the current body in
-place and the line is still delivered, so a missing avatar never costs the
-message. This is what powers [the three.ws Companion](https://three.ws/companion),
-where each contact has their own body and voice.
-
-Returns `false` when no avatar could be shown, so the caller can fall back to
-its own UI. The message is rendered as text, never HTML. A delivery outranks
-the companion's ambient chatter: a page greeting cannot overwrite it while it
-is on screen. `control.instance.say(text, opts)` and
-`control.instance.hideBubble()` drive the same bubble directly when you are
-managing the mount yourself.
 
 ### Roster helpers
 
@@ -232,7 +155,7 @@ managing the mount yourself.
 import {
   WALK_AVATARS, DEFAULT_AVATAR_ID, DEFAULT_SHARED_CLIPS,
   getAvatar, defaultAvatar, listCategories,
-  makeApiAvatarEntry, makeGuestAvatarEntry, resolveAvatarUrl, DEFAULT_EMOTES,
+  makeApiAvatarEntry, resolveAvatarUrl,
 } from '@three-ws/walk';
 ```
 
@@ -243,27 +166,6 @@ import {
   launchPlayground, exitPlayground, switchPlaygroundMode,
   getPlaygroundMode, shouldDropIn, consumeDropIn, playgroundState,
 } from '@three-ws/walk';
-```
-
-#### Checkpoint quests
-
-Both movement modes accept an optional checkpoint quest — ordered target
-elements the visitor must steer the character to (this is what powers
-`@three-ws/tour`'s Explore and Platformer modes). Reaching the active
-checkpoint freezes the character and hands control to your `onReach`; call
-`resume()` to unfreeze and light up the next one. During a quest the
-link-diving mechanic is suppressed, and a live mode switch (the M key / mode
-pill, or `switchPlaygroundMode()`) carries the checkpoints and progress across
-— only the physics change. `window` fires `walk-playground:mode` with
-`{ detail: { mode } }` on every switch.
-
-```js
-launchPlayground({
-  mode: 'platformer',                        // or 'stroll'
-  checkpoints: [{ el: hero }, { el: pricing }, { el: faq }],
-  onReach: (i, resume) => narrate(i).then(resume),
-  onComplete: () => console.log('all checkpoints found'),
-});
 ```
 
 ### Picker UI
@@ -286,7 +188,6 @@ import { loadWalkAvatar, getAvatar } from '@three-ws/walk';
 
 const { model, controller } = await loadWalkAvatar(getAvatar('xbot'));
 scene.add(model);
-controller.playEmote('punch'); // one-shot performance, then back to base
 // each frame:
 controller.setState('walk'); // 'idle' | 'walk' | 'run' | 'jump'
 controller.update(dt);
@@ -324,38 +225,35 @@ The companion honours these query params (via `bootstrap()`):
   retargetable humanoid (no skinned skeleton) falls back to its own baked clips,
   then to the default rig — it never freezes in a bind/T‑pose.
 
-## FAQ
-
-### How do I add a walking 3D avatar to my website?
-
-Run `npm install @three-ws/walk three`, then call `createWalkCompanion().bootstrap()` in your page script. The avatar appears in the corner, and the visitor can click it to open the full-page playground. Serve the avatar GLBs and the animation manifest from your own origin, or set `assetBase` and `manifestUrl` to the three.ws CDN as shown in the Install section.
-
-### Does it work with React, Vue or server-side rendering?
-
-It is plain JavaScript with no framework dependency. Importing the package is side-effect free (nothing touches the DOM until you call `enable()` or `bootstrap()`), so it is safe to import during server-side rendering. Call `enable()` or `bootstrap()` only in the browser, for example inside a client-side effect.
-
-### Can I use my own character instead of the built-in roster?
-
-Yes. Add an entry with `asset` pointing at your GLB and set `rig: 'shared'` for a humanoid with no walk animations, or `rig: 'embedded'` to play the clips baked into the file. You can also pass `makeGuestAvatarEntry(url)` to `setAvatar()` or `announce()` to load a GLB from a URL without adding it to the roster.
-
-### Why is my avatar frozen or stuck in a T-pose?
-
-A `shared` rig needs the shared animation manifest, so check that `manifestUrl` (default `/animations/manifest.json`) returns the manifest and that its clip files load. A `shared` avatar that turns out not to have a skinned humanoid skeleton falls back to its own baked clips and then to the default rig. An `embedded` avatar plays its first baked clip if none matches the state.
-
-### How do I keep the companion off certain pages?
-
-Pass `excludedRoutes` with the path prefixes where it should never mount. Your list replaces the defaults, which cover three.ws full-screen routes such as `/walk`, `/embed`, `/xr` and `/studio`, so include any of those you still want excluded. You can also force it on or off per visit with `?walk=1` and `?walk=0`.
-
-### Does it need an account, an API key or a server?
-
-No. It needs no key and calls no hosted API of its own. The `/api/avatars/<id>/glb` proxy is only requested for user-generated avatar ids, and `apiBase` sets which server it is read from. The package LICENSE is an all-rights-reserved notice, so read it before using the code in a product.
-
-### How can I show a notification through the avatar?
-
-Call `control.announce('Your message', { tone: 'alert', emote: 'wave' })`. The companion turns to the visitor, plays the gesture and shows the text in its speech bubble, then walks off again if it was not already on screen. It resolves to `false` when no avatar could be shown, for example without WebGL, so you can fall back to your own toast.
-
 ---
 
 ## License
 
-Licensed under the [Apache License 2.0](./LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/3d-avatar-companion&type=Date)](https://www.star-history.com/#nirholas/3d-avatar-companion&Date)
+
+<!-- three.ws:growth -->
+## Support the project
+
+If 3d-avatar-companion saves you time, **[star it on GitHub](https://github.com/nirholas/3d-avatar-companion)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
+
+Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=3d-avatar-companion%3A%20Animated%203D%20avatar%20that%20walks%20and%20talks%20over%20your%20website%3A%203D%20avatar%20mascot%20with%20stroll%20%26&url=https%3A%2F%2Fgithub.com%2Fnirholas%2F3d-avatar-companion) · [Share on Bluesky](https://bsky.app/intent/compose?text=3d-avatar-companion%3A%20Animated%203D%20avatar%20that%20walks%20and%20talks%20over%20your%20website%3A%203D%20avatar%20mascot%20with%20stroll%20%26%20https%3A%2F%2Fgithub.com%2Fnirholas%2F3d-avatar-companion) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2F3d-avatar-companion) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2F3d-avatar-companion&t=3d-avatar-companion%3A%20Animated%203D%20avatar%20that%20walks%20and%20talks%20over%20your%20website%3A%203D%20avatar%20mascot%20with%20stroll%20%26) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2F3d-avatar-companion&title=3d-avatar-companion%3A%20Animated%203D%20avatar%20that%20walks%20and%20talks%20over%20your%20website%3A%203D%20avatar%20mascot%20with%20stroll%20%26)
+
+## Built for AI agents too
+
+Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/3d-avatar-companion` and it has the context it needs.
+
+## More from the same author
+
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
+- [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
+- Questions or ideas: [open an issue](https://github.com/nirholas/3d-avatar-companion/issues) or [start a discussion](https://github.com/nirholas/3d-avatar-companion/discussions)
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=nirholas/3d-avatar-companion)](https://github.com/nirholas/3d-avatar-companion/graphs/contributors)
+
+<!-- /three.ws:growth -->
