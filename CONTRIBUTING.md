@@ -4,15 +4,15 @@ Thanks for helping. Small, focused changes land fastest.
 
 ## Ways to contribute
 
-- **Report a bug** with the [bug form](https://github.com/nirholas/3d-avatar-companion/issues/new?template=bug.yml). Include what you ran, what you expected and the smallest reproduction you can.
-- **Propose a feature** with the [feature form](https://github.com/nirholas/3d-avatar-companion/issues/new?template=feature.yml). Describe the problem first, then the change.
-- **Ask a question or share what you built** in [Discussions](https://github.com/nirholas/3d-avatar-companion/discussions).
+- **Report a bug** with the [bug form](https://github.com/threews/3d-avatar-companion/issues/new?template=bug.yml). Include what you ran, what you expected and the smallest reproduction you can.
+- **Propose a feature** with the [feature form](https://github.com/threews/3d-avatar-companion/issues/new?template=feature.yml). Describe the problem first, then the change.
+- **Ask a question or share what you built** in [Discussions](https://github.com/threews/3d-avatar-companion/discussions).
 - **Fix something** with a pull request.
 
 ## Local setup
 
 ```bash
-git clone https://github.com/nirholas/3d-avatar-companion.git
+git clone https://github.com/threews/3d-avatar-companion.git
 cd 3d-avatar-companion
 npm install
 npm test

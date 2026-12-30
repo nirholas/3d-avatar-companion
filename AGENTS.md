@@ -6,8 +6,8 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 Animated 3D avatar that walks and talks over your website - 3D avatar mascot with stroll & platformer modes.
 
-- Homepage: https://nirholas.github.io/3d-avatar-companion/
-- Source: https://github.com/nirholas/3d-avatar-companion
+- Homepage: https://threews.github.io/3d-avatar-companion/
+- Source: https://github.com/threews/3d-avatar-companion
 - Primary language: JavaScript
 - License: Other (see the LICENSE file)
 
@@ -48,6 +48,6 @@ Run the test and lint commands above before you consider a change finished. If a
 
 ## Where to raise things
 
-- Bugs and feature requests: https://github.com/nirholas/3d-avatar-companion/issues
-- Questions and ideas: https://github.com/nirholas/3d-avatar-companion/discussions
-- Security issues: report privately at https://github.com/nirholas/3d-avatar-companion/security/advisories/new, never in a public issue.
+- Bugs and feature requests: https://github.com/threews/3d-avatar-companion/issues
+- Questions and ideas: https://github.com/threews/3d-avatar-companion/discussions
+- Security issues: report privately at https://github.com/threews/3d-avatar-companion/security/advisories/new, never in a public issue.

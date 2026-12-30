@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>3D Avatar Companion — a walking, talking Three.js avatar for your website</title>
 <meta name="description" content="Drop an animated 3D avatar on any site. It idles in the corner, greets visitors, and detaches into a full-page stroll or platformer playground — your real DOM becomes the level. Open-source Three.js web mascot, @three-ws/walk on npm." />
-<link rel="canonical" href="https://nirholas.github.io/3d-avatar-companion/" />
+<link rel="canonical" href="https://threews.github.io/3d-avatar-companion/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="3D Avatar Companion — a walking, talking Three.js avatar for your website" />
 <meta property="og:description" content="An animated 3D avatar that walks and talks over your web pages. Corner web mascot + full-page stroll/platformer playground. Open source, on npm as @three-ws/walk." />
-<meta property="og:url" content="https://nirholas.github.io/3d-avatar-companion/" />
+<meta property="og:url" content="https://threews.github.io/3d-avatar-companion/" />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#0a0a0c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%B6%3C/text%3E%3C/svg%3E" />
@@ -21,8 +21,8 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
   "description": "An animated 3D avatar that walks and talks over your web pages — corner companion plus a full-page stroll/platformer playground. Powered by Three.js.",
-  "url": "https://nirholas.github.io/3d-avatar-companion/",
-  "codeRepository": "https://github.com/nirholas/3d-avatar-companion",
+  "url": "https://threews.github.io/3d-avatar-companion/",
+  "codeRepository": "https://github.com/threews/3d-avatar-companion",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -126,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-con
       <a href="#install">Install</a>
       <a href="#features" class="hide-sm">Features</a>
       <a href="https://www.npmjs.com/package/@three-ws/walk">npm</a>
-      <a href="https://github.com/nirholas/3d-avatar-companion">GitHub</a>
+      <a href="https://github.com/threews/3d-avatar-companion">GitHub</a>
     </nav>
   </div>
 </header>
@@ -140,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-con
       <div class="cta-row">
         <button class="btn primary" id="cta-picker" type="button">🎭 Choose who walks with you</button>
         <a class="btn" href="#install">Install in 60 seconds</a>
-        <a class="btn ghost" href="https://github.com/nirholas/3d-avatar-companion">★ Star on GitHub</a>
+        <a class="btn ghost" href="https://github.com/threews/3d-avatar-companion">★ Star on GitHub</a>
       </div>
       <div class="hint-chips" aria-label="Controls">
         <span class="chip"><kbd>click</kbd> the corner avatar → playground</span>
@@ -298,7 +298,7 @@ createWalkCompanion({
   <div class="wrap">
     <span>Apache-2.0 © <a href="https://three.ws">three.ws</a> — the engine behind the companion on three.ws</span>
     <span>
-      <a href="https://github.com/nirholas/3d-avatar-companion">GitHub</a> ·
+      <a href="https://github.com/threews/3d-avatar-companion">GitHub</a> ·
       <a href="https://www.npmjs.com/package/@three-ws/walk">npm</a> ·
       <a href="https://three.ws/walk">three.ws/walk</a>
     </span>
@@ -322,7 +322,7 @@ const status = document.getElementById('live-status');
 const walk = createWalkCompanion({
   assetBase: 'https://three.ws',
   manifestUrl: 'https://three.ws/animations/manifest.json',
-  docsUrl: 'https://github.com/nirholas/3d-avatar-companion',
+  docsUrl: 'https://github.com/threews/3d-avatar-companion',
 });
 walk.bootstrap();                      // honors ?walk= deep links + saved state
 if (!walk.isEnabled()) walk.enable();  // first visit: the demo is the point
